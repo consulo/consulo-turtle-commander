@@ -916,7 +916,7 @@ public final class FileTabOperationUtil {
             return;
         }
         virtualFile.getFileType();
-        tab.getUIAccess().give(() -> FileEditorManager.getInstance(tab.getProject()).openFile(virtualFile, true));
+        tab.getUIAccess().give(() -> FileEditorManager.getInstance(tab.getProject()).openFileAsync(virtualFile, true));
     }
 
     private static void openVfsFileReadOnly(FileManagerTab tab, FileEntry entry, VirtualFileSystem vfs) {
@@ -984,7 +984,7 @@ public final class FileTabOperationUtil {
                         UiTask.background(() -> tab.navigateTo(newPath));
                     }));
 
-                tab.getUIAccess().give(() -> FileEditorManager.getInstance(tab.getProject()).openFile(virtualFile, true));
+                tab.getUIAccess().give(() -> FileEditorManager.getInstance(tab.getProject()).openFileAsync(virtualFile, true));
             }
             catch (Exception e) {
                 notifyError(tab, "Failed to open file: " + FileUtils.fileErrorMessage(e));

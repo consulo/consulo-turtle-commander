@@ -175,7 +175,7 @@ public final class UnifiedSearchResultsView implements Disposable {
         Application.get().executeOnPooledThread(() -> {
             VirtualFile file = PlatformPaths.findVirtualFile(path, true);
             if (file != null) {
-                myUIAccess.give(() -> FileEditorManager.getInstance(myProject).openFile(file, true));
+                myUIAccess.give(() -> FileEditorManager.getInstance(myProject).openFileAsync(file, true));
             }
         });
     }

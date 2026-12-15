@@ -974,7 +974,7 @@ public final class UnifiedFileTab implements Disposable, FileManagerTab {
                 ? VirtualFileManager.getInstance().findFileByUrl(archivePath.getVirtualFileUrl())
                 : PlatformPaths.findVirtualFile(path, true);
             if (file != null) {
-                myUIAccess.give(() -> FileEditorManager.getInstance(myProject).openFile(file, true));
+                myUIAccess.give(() -> FileEditorManager.getInstance(myProject).openFileAsync(file, true));
             }
         });
     }

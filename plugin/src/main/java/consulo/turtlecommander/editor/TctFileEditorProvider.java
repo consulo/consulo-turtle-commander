@@ -1,5 +1,8 @@
 package consulo.turtlecommander.editor;
 
+import org.jspecify.annotations.Nullable;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.fileEditor.FileEditorRequest;
 import consulo.annotation.component.ExtensionImpl;
 import consulo.application.dumb.DumbAware;
 import consulo.fileEditor.FileEditor;
@@ -17,16 +20,16 @@ import consulo.virtualFileSystem.VirtualFile;
  * @since 2026-08-30
  */
 @ExtensionImpl
-public class TctFileEditorProvider implements FileEditorProvider, DumbAware {
+public class TctFileEditorProvider implements FileEditorProvider<FileEditorRequest<VirtualFile>>, DumbAware {
     @Override
-    public boolean accept(Project project, VirtualFile virtualFile) {
-        return virtualFile instanceof TctVirtualFile;
+    public Coroutine<FileEditorRequest<VirtualFile>, @Nullable FileEditorRequest<VirtualFile>> acceptAsync() {
+        return FileEditorProvider.acceptIf(request -> request.file() instanceof TctVirtualFile ? request : null);
     }
 
     @RequiredUIAccess
     @Override
-    public FileEditor createEditor(Project project, VirtualFile virtualFile) {
-        return new TctFileEditor(project, virtualFile);
+    public FileEditor create(FileEditorRequest<VirtualFile> request) {
+        return new TctFileEditor(request.project(), request.file());
     }
 
     @Override

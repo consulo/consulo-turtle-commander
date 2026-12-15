@@ -37,7 +37,7 @@ public class OpenTurtleExplorerAction extends DumbAwareAction {
         VirtualFile file = VirtualFileManager.getInstance().findFileByUrl(url);
 
         if (file != null) {
-            FileEditorManager.getInstance(project).openFile(file, true);
+            FileEditorManager.getInstance(project).openFileAsync(file, true);
         }
     }
 }

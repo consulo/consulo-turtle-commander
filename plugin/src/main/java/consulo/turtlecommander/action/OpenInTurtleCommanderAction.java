@@ -61,9 +61,13 @@ public class OpenInTurtleCommanderAction extends EdtAction {
         if (turtleFile == null) {
             return;
         }
-        editorManager.openFile(turtleFile, true);
+        UIAccess uiAccess = UIAccess.current();
         // the view of an editor just opened is built when it is shown, so its panes are asked for afterwards
-        UIAccess.current().give(() -> reveal(project, path, directory));
+        editorManager.openFileAsync(turtleFile, true).whenCompleteAsync((result, error) -> {
+            if (error == null && !project.isDisposed()) {
+                reveal(project, path, directory);
+            }
+        }, uiAccess);
     }
 
     @RequiredUIAccess
