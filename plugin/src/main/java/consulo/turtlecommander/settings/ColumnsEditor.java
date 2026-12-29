@@ -16,6 +16,7 @@ import consulo.ui.image.Image;
 import consulo.ui.layout.DockLayout;
 import consulo.ui.layout.HorizontalLayout;
 import consulo.ui.layout.LabeledLayout;
+import consulo.ui.layout.LabeledLayoutStyle;
 import consulo.ui.layout.ScrollableLayout;
 import consulo.ui.model.FlatDataModel;
 import consulo.ui.model.MutableFlatDataModel;
@@ -97,7 +98,7 @@ public class ColumnsEditor {
 
         DockLayout panel = DockLayout.create(Space.MEDIUM).left(listPanel).center(myDetailPanel);
         panel.setHeight(PANEL_HEIGHT);
-        return LabeledLayout.create(LocalizeValue.localizeTODO("Columns"), panel);
+        return LabeledLayout.create(LocalizeValue.localizeTODO("Columns"), panel, LabeledLayoutStyle.NO_INDENT);
     }
 
     @RequiredUIAccess

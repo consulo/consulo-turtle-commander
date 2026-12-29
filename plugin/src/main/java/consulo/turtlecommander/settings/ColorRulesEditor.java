@@ -28,6 +28,7 @@ import consulo.ui.image.Image;
 import consulo.ui.layout.DockLayout;
 import consulo.ui.layout.HorizontalLayout;
 import consulo.ui.layout.LabeledLayout;
+import consulo.ui.layout.LabeledLayoutStyle;
 import consulo.ui.layout.ScrollableLayout;
 import consulo.ui.model.FlatDataModel;
 import consulo.ui.model.MutableFlatDataModel;
@@ -94,7 +95,7 @@ public class ColorRulesEditor {
         DockLayout content = DockLayout.create(Space.SMALL);
         content.top(buildToolbar());
         content.center(ScrollableLayout.create(myTable));
-        myRoot = LabeledLayout.create(LocalizeValue.localizeTODO("File colors and icons"), content);
+        myRoot = LabeledLayout.create(LocalizeValue.localizeTODO("File colors and icons"), content, LabeledLayoutStyle.NO_INDENT);
     }
 
     public Component getComponent() {

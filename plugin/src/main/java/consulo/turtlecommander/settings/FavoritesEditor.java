@@ -21,6 +21,7 @@ import consulo.ui.image.Image;
 import consulo.ui.layout.DockLayout;
 import consulo.ui.layout.HorizontalLayout;
 import consulo.ui.layout.LabeledLayout;
+import consulo.ui.layout.LabeledLayoutStyle;
 import consulo.ui.layout.ScrollableLayout;
 import consulo.ui.model.FlatDataModel;
 import consulo.ui.model.MutableFlatDataModel;
@@ -89,7 +90,7 @@ public class FavoritesEditor {
 
         DockLayout panel = DockLayout.create(Space.X_SMALL).top(toolbar).center(ScrollableLayout.create(myTable));
         panel.setHeight(PANEL_HEIGHT);
-        return LabeledLayout.create(LocalizeValue.localizeTODO("Favorites"), panel);
+        return LabeledLayout.create(LocalizeValue.localizeTODO("Favorites"), panel, LabeledLayoutStyle.NO_INDENT);
     }
 
     @RequiredUIAccess
